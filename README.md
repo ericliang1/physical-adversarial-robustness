@@ -1,4 +1,4 @@
-# A Unified Evaluation Framework of Physical Adversarial Robustness in the Edge VLM Era
+<h1 align="center">A Unified Evaluation Framework of Physical Adversarial Robustness in the Edge VLM Era</h1>
 
 **Demo:** https://ericliang1.github.io/physical-adversarial-robustness/
 
