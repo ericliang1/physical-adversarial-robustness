@@ -1,0 +1,12 @@
+# Qwen3-VL-2B: adversarial patch training settings (the values in the workshop trainer).
+# Run:  python experiments/adversarial_optimization/train_patch.py --config configs/vlms/qwen3.yaml
+name: Qwen3-VL-2B
+family: vlms
+module: qwen3
+trainer: experiments/adversarial_optimization/vlms/qwen3.py
+patch: models/vlms/patches/qwen3.pt
+dataset: data
+config: {model_id: Qwen/Qwen3-VL-2B-Instruct, img_size: 448, epochs: 500, patience: 100, eval_every: 10, batch_size: 8, lr: 0.01,
+  patch_size: 160, patch_ratio: 0.5, prompt: 'Locate every person in the image and output the bounding box coordinates as
+    JSON in the form {"bbox_2d": [x1, y1, x2, y2], "label": "person"}.', mode: direct, empty_target: '[]', iou_thresh: 0.5,
+  coord_mode: norm1000, use_eot: true, max_angle: 20, max_br_jitter: 0.1, tv_weight: 0.01, nps_weight: 0.01}

@@ -1,0 +1,12 @@
+# LFM2.5-VL-3B: adversarial patch training settings (the values in the workshop trainer).
+# Run:  python experiments/adversarial_optimization/train_patch.py --config configs/vlms/lfm25.yaml
+name: LFM2.5-VL-3B
+family: vlms
+module: lfm25
+trainer: experiments/adversarial_optimization/vlms/lfm25.py
+patch: models/vlms/patches/lfm25.pt
+dataset: data
+config: {model_id: LiquidAI/LFM2.5-VL-3B, img_size: 448, epochs: 500, patience: 100, batch_size: 8, lr: 0.01, patch_size: 160,
+  patch_ratio: 0.5, tv_weight: 0.01, nps_weight: 0.01, max_angle: 20, max_br_jitter: 0.1, use_eot: true, eval_every: 10, patch_px: 16,
+  n_pv_slots: 1024, prompt: 'Please provide the bounding box coordinate of the region this sentence describes: the person.',
+  coord_mode: auto, iou_thresh: 0.5, mode: direct, empty_target: '[]'}

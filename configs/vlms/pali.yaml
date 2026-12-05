@@ -1,0 +1,11 @@
+# PaliGemma 2-3B: adversarial patch training settings (the values in the workshop trainer).
+# Run:  python experiments/adversarial_optimization/train_patch.py --config configs/vlms/pali.yaml
+name: PaliGemma 2-3B
+family: vlms
+module: pali
+trainer: experiments/adversarial_optimization/vlms/pali.py
+patch: models/vlms/patches/pali.pt
+dataset: data
+config: {model_id: google/paligemma2-3b-mix-448, img_size: 448, epochs: 500, patience: 100, eval_every: 10, batch_size: 8,
+  lr: 0.01, patch_size: 160, patch_ratio: 0.5, prompt: detect all people, iou_thresh: 0.5, use_eot: true, max_angle: 20, max_br_jitter: 0.1,
+  tv_weight: 0.01, nps_weight: 0.01}

@@ -1,0 +1,10 @@
+# YOLO11s: adversarial patch training settings (the values in the workshop trainer).
+# Run:  python experiments/adversarial_optimization/train_patch.py --config configs/detectors/yolo11.yaml
+name: YOLO11s
+family: detectors
+module: yolo11
+trainer: experiments/adversarial_optimization/detectors/yolo11.py
+patch: models/detectors/patches/yolo11.pt
+dataset: data
+config: {yolo_weights: yolo11s.pt, image_size: 640, patch_size: 160, lr: 0.01, epochs: 500, patience: 100, batch_size: 8,
+  tv_weight: 0.01, nps_weight: 0.01, patch_ratio: 0.5, conf_threshold: 0.5, iou_threshold: 0.5, max_angle: 20}

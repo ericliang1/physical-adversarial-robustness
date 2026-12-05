@@ -1,0 +1,12 @@
+# RT-DETRv2: adversarial patch training settings (the values in the workshop trainer).
+# Run:  python experiments/adversarial_optimization/train_patch.py --config configs/detectors/rtdetr.yaml
+name: RT-DETRv2
+family: detectors
+module: rtdetr
+trainer: experiments/adversarial_optimization/detectors/rtdetr.py
+patch: models/detectors/patches/rtdetr.pt
+dataset: data
+config: {rtdetr_model_id: PekingU/rtdetr_v2_r18vd, image_size: 640, patch_size: 160, lr: 0.01, batch_size: 8, epochs: 500,
+  patience: 100, max_images: 0, tv_weight: 0.01, nps_weight: 0.01, person_cls_idx: 0, conf_threshold: 0.5, iou_threshold: 0.5,
+  max_angle: 20, patch_ratio: 0.5, objective: sup, lambda_keep: 1.0, lambda_away: 0.0, keep_margin: 0.05, weight_beta: 10.0,
+  seed: 0}

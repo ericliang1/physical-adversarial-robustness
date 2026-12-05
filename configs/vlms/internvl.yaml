@@ -1,0 +1,12 @@
+# InternVL3-2B: adversarial patch training settings (the values in the workshop trainer).
+# Run:  python experiments/adversarial_optimization/train_patch.py --config configs/vlms/internvl.yaml
+name: InternVL3-2B
+family: vlms
+module: internvl
+trainer: experiments/adversarial_optimization/vlms/internvl.py
+patch: models/vlms/patches/internvl.pt
+dataset: data
+config: {model_id: OpenGVLab/InternVL3-2B-hf, img_size: 448, epochs: 500, patience: 100, eval_every: 10, batch_size: 8, lr: 0.01,
+  patch_size: 160, patch_ratio: 0.5, prompt: 'Please provide the bounding box coordinate of the region this sentence describes:
+    <ref>person</ref>', coord_mode: norm1000, iou_thresh: 0.5, mode: direct, empty_target: There is no person in the image.,
+  use_eot: true, max_angle: 20, max_br_jitter: 0.1, tv_weight: 0.01, nps_weight: 0.01}

@@ -1,0 +1,11 @@
+# GDINO-Tiny: adversarial patch training settings (the values in the workshop trainer).
+# Run:  python experiments/adversarial_optimization/train_patch.py --config configs/detectors/gdino_t.yaml
+name: GDINO-Tiny
+family: detectors
+module: gdino_t
+trainer: experiments/adversarial_optimization/detectors/gdino_t.py
+patch: models/detectors/patches/gdino_t.pt
+dataset: data
+config: {gdino_model_id: IDEA-Research/grounding-dino-tiny, text_prompt: a person., target_word: person, image_size: 640,
+  patch_size: 160, lr: 0.01, epochs: 500, patience: 100, batch_size: 8, tv_weight: 0.01, nps_weight: 0.01, conf_threshold: 0.4,
+  iou_threshold: 0.5, max_angle: 20, patch_ratio: 0.5}

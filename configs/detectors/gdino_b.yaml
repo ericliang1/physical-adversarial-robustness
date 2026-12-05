@@ -1,0 +1,12 @@
+# GDINO-Base: adversarial patch training settings (the values in the workshop trainer).
+# Run:  python experiments/adversarial_optimization/train_patch.py --config configs/detectors/gdino_b.yaml
+name: GDINO-Base
+family: detectors
+module: gdino_b
+trainer: experiments/adversarial_optimization/detectors/gdino_b.py
+patch: models/detectors/patches/gdino_b.pt
+dataset: data
+config: {gdino_model_id: IDEA-Research/grounding-dino-base, text_prompt: a person., target_word: person, image_size: 640,
+  patch_size: 160, lr: 0.01, batch_size: 8, epochs: 500, patience: 100, max_images: 0, tv_weight: 0.01, nps_weight: 0.01,
+  conf_threshold: 0.4, iou_threshold: 0.5, max_angle: 20, patch_ratio: 0.5, objective: sup, lambda_keep: 1.0, lambda_away: 0.0,
+  keep_margin: 0.05, weight_beta: 10.0, seed: 0}

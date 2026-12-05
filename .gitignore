@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+# datasets are not redistributed: put your own copies under data/ (see README)
+data/*/
+!data/splits/
+# outputs of training and evaluation
+results/figures/
+results/records/
+models/*/training_runs/
+models/*/weights/
+*_results/
+*.log
