@@ -2,8 +2,6 @@
 
 Official code for the paper: [E. Liang, A. Luo, K. Yuan, "A Unified Evaluation Framework of Physical Adversarial Robustness in the Edge VLM Era," arXiv:2610.29196](https://arxiv.org/abs/2610.29196) (NeurIPS 2026 Workshop, VLM4RWD).
 
-**Demo:** https://ericliang1.github.io/physical-adversarial-robustness/
-
 ## Requirements
 
 * **Python** → `3.10+` (developed on `3.10.12`)
